@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this partial Lean 4 formalization or open-frontier reductions, please cite it using the metadata below."
+type: software
+title: "erdos504-lean: Partial Pure-Kernel Lean 4 Formalization toward Erdős Problem #504"
+version: 0.1.0
+date-released: 2026-12-02
+doi: 10.5281/zenodo.24760130
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24760130
+    description: Evergreen Zenodo concept DOI (resolves to latest version)
+  - type: doi
+    value: 10.5281/zenodo.24760131
+    description: Version 0.1.0 Zenodo archive DOI
+authors:
+  - family-names: Hamilton
+    given-names: Christopher
+    email: christopherhamiltonresearch@gmail.com
+    affiliation: Independent Researcher
+repository-code: https://github.com/hamiltoneyeinc/erdos504-lean
+url: https://hamiltoneyeinc.github.io/
+license: MIT
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - Erdos problems
+  - combinatorial geometry
+  - Blumenthal problem
+  - FormalConjectures

@@ -1,10 +1,12 @@
-# Erdős Problem #504 (Blumenthal's Minimax Angle Problem) — Pure-Kernel Lean 4 Formalization
+# Erdős Problem #504 (Blumenthal's Minimax Angle Problem) — Partial Pure-Kernel Lean 4 Formalization
 
-Pure-kernel **Lean 4.33.1** + **Mathlib v4.33.1** formalization of **Erdős Problem #504** (Blumenthal's minimax-angle problem, `FormalConjectures/ErdosProblems/504.lean`, `JSP-000404`).
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24760130.svg)](https://doi.org/10.5281/zenodo.24760130)
 
-> **Honest completeness notice:** Every theorem in this repository is proved without `sorry`, `admit`, custom axioms, `native_decide`, or `bv_decide`, depending strictly on `[propext, Classical.choice, Quot.sound]` and independently replayed by `leanchecker`.
+Pure-kernel **Lean 4.33.1** + **Mathlib v4.33.1** partial formalization toward **Erdős Problem #504** (Blumenthal's minimax-angle problem, `FormalConjectures/ErdosProblems/504.lean`, `JSP-000404`).
+
+> **Honest completeness notice:** **No `JSP-000404` award claim is made.** Every theorem in this repository is proved without `sorry`, `admit`, custom axioms, `native_decide`, or `bv_decide`, depending strictly on `[propext, Classical.choice, Quot.sound]` and independently replayed by `leanchecker`.
 >
-> As documented in [`TheJustinSunPrize/awards#5656`](https://github.com/TheJustinSunPrize/awards/issues/5656), Sendov's 1995 lower bound for general non-dyadic $N \ge 17$ has an unresolved gap in Lemma 4.1. This repository proves **all 5 classical theorems** of `504.lean` (including the $2^n - 1$ endpoint), **all of Sendov's Band 1 for every $n \ge 3$**, **the entire upper half of Band 2 ($3 \cdot 2^{n-2} < N \le 2^n$) for every $n \ge 3$**, **complete Sendov for $N \le 16$**, and isolates the sole remaining open band ($5 \cdot 2^{n-3} < N \le 3 \cdot 2^{n-2}$, $n \ge 5$) to a single finite combinatorial theorem via `Erdos504.sendov_of_tb_bound` alongside new planar and transversal reductions. **It does not claim the full Sendov theorem for all $N$ ($n \ge 5$) and is published strictly as an open-research formalization and verified milestone.**
+> As documented in [`TheJustinSunPrize/awards#5656`](https://github.com/TheJustinSunPrize/awards/issues/5656), Sendov's 1995 lower bound for general non-dyadic $N \ge 17$ has an unresolved gap in Lemma 4.1. This repository proves **all 5 classical theorems** of `504.lean` (including the $2^n - 1$ endpoint), **all of Sendov's Band 1 for every $n \ge 3$**, **the entire upper half of Band 2 ($3 \cdot 2^{n-2} < N \le 2^n$) for every $n \ge 3$**, **complete Sendov for $N \le 16$**, and isolates the sole remaining open band ($5 \cdot 2^{n-3} < N \le 3 \cdot 2^{n-2}$, $n \ge 5$) to a single finite combinatorial theorem via `Erdos504.sendov_of_tb_bound` alongside new planar and transversal reductions. **It does not claim the full Sendov theorem for all $N$ ($n \ge 5$) and is published strictly as a partial open-research formalization and verified milestone.**
 
 ---
 
@@ -70,3 +72,10 @@ lake env leanchecker Erdos504.Main
 ```
 
 Every theorem in `Erdos504.Main`, `Erdos504.CrossingPotential`, `Erdos504.TransversalReduction`, and `Erdos504.SemanticBridge` depends exclusively on `[propext, Classical.choice, Quot.sound]`.
+
+---
+
+## Citation & Contact
+
+- **Author:** Christopher Hamilton, O.D. — [Overview & Write-Ups](https://hamiltoneyeinc.github.io/) · `christopherhamiltonresearch@gmail.com`
+- **Zenodo Concept DOI (always resolves to latest version):** [`10.5281/zenodo.24760130`](https://doi.org/10.5281/zenodo.24760130) (`v0.1.0`: [`10.5281/zenodo.24760131`](https://doi.org/10.5281/zenodo.24760131)) — see [`CITATION.cff`](CITATION.cff) and [`AUTHORS.md`](AUTHORS.md).
