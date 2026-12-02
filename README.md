@@ -34,8 +34,8 @@ All exported declarations below are in pure-kernel Lean 4.33.1 with strictly `[p
 | Declaration | Statement |
 |---|---|
 | `Erdos504.sendov_of_tb_bound` | Exact 1-line bridge reducing full `erdos_504.variants.sendov` to `TBConfig K (2*n - 1) → K ≤ 2^(n-1) + 2^(n-3)` |
-| `Erdos504.Crossing.exists_critical_winding_one` | For $|S| > 2^k$ with strict angle deficit $\alpha$ ($2\pi \le (2k+2)\alpha$), the planar crossing graph has a saturated winding-one walk of weight $2k+1$ |
-| `Erdos504.Crossing.exists_separated_critical_winding_one` | Every such saturated winding-one walk has piecewise-sine trace $Y(t)$ strictly separated from its antipodal image $-Y(t+\pi)$ |
+| `Erdos504.Crossing.exists_critical_winding_one` | For $k \ge 1$ and $|S| > 2^k$ with strict angle deficit $\alpha$ ($2\pi \le (2k+2)\alpha$), the planar crossing graph has a saturated winding-one walk of weight $2k+1$ |
+| `Erdos504.Crossing.exists_separated_critical_winding_one` | Under the same hypotheses ($k \ge 1$, $|S| > 2^k$, $2\pi \le (2k+2)\alpha$, strict angle bound $\alpha$), there is a saturated winding-one walk whose piecewise-sine trace $Y(t)$ never meets its antipodal image $-Y(t+\pi)$ |
 | `Erdos504.Crossing.TBConfig.card_le_three_mul_two_pow` | Word-free odd-circumference bound: `TBConfig N (2*n - 1) → N ≤ 3 * 2^(n-2)` (all $n \ge 2$) |
 | `Erdos504.Crossing.TBConfig.card_le_two_pow_add_transversal` | Three-label triangle-transversal bound: $N \le 2^{n-1} + |T|$ for any transversal $T$ of $\{0,1,2\}$-chains (all $n \ge 3$) |
 | `Erdos504.Crossing.TBConfig.card_le_two_pow_add_forced` | Forced-flip bound: $N \le 2^{n-1} + |T_0^+| + |T_0^-|$ with $|T_0^\pm| \le 2^{n-3}$ (all $n \ge 3$) |
