@@ -6,7 +6,7 @@ This repository contains a pure-kernel **Lean 4.33.1** and **Mathlib v4.33.1** p
 
 > **Honest completeness notice:** **No `JSP-000404` award claim is made.** Every theorem in this repository compiles without `sorry`, `admit`, custom axioms, `native_decide`, or `bv_decide`. Every exported declaration depends strictly on `[propext, Classical.choice, Quot.sound]` and passes module-by-module `lake env leanchecker` replay.
 >
-> As documented in [`TheJustinSunPrize/awards#5656`](https://github.com/TheJustinSunPrize/awards/issues/5656), Sendov's 1995 lower bound for general non-dyadic $N \ge 17$ has an unresolved gap in Lemma 4.1. This repository proves **all 5 classical theorems** of `504.lean`, **all of Sendov's Band 1** for every $n \ge 3$, **the upper part of Band 2 down to `uniformStrideCap n`** ($\mathrm{uniformStrideCap}(n) < N \le 2^n$, which covers $2^{n+1} \le 3N \le 3 \cdot 2^n$ and tightens the coarse $3 \cdot 2^{n-2}$ half-band bound), **complete Sendov for every $N \le 64$** ($n = 3, 4, 5, 6$), **the all-$n$ sharp-apex bound** ($3 \cdot 2^{n-3} + 1$), and **unconditional site-weight caps through six sites**. It isolates the sole remaining open band ($5 \cdot 2^{n-3} < N \le \mathrm{uniformStrideCap}(n) < \frac{2^{n+1}}{3}$, $n \ge 7$; e.g., $81 \le N \le 84$ at $n = 7$) via combinatorial, planar-window, and site-weight conditional bridges (`Erdos504.sendov_of_tb_bound`, `Erdos504.sendov_all_n_of_rotatedHalving`, `Erdos504.PlanarWindow.sendov_of_no_base`, `Erdos504.SiteWeight.sendov_all_n_of_no_min_counterexample`). **It does not claim the full Sendov theorem for all $n \ge 7$.**
+> As documented in [`TheJustinSunPrize/awards#5656`](https://github.com/TheJustinSunPrize/awards/issues/5656), Sendov's 1995 lower bound for general non-dyadic $N \ge 17$ has an unresolved gap in Lemma 4.1. This repository proves **all 5 classical theorems** of `504.lean`, **all of Sendov's Band 1** for every $n \ge 3$, **the upper part of Band 2 down to `uniformStrideCap n`** ($\mathrm{uniformStrideCap}(n) < N \le 2^n$, which covers $2^{n+1} \le 3N \le 3 \cdot 2^n$ and tightens the coarse $3 \cdot 2^{n-2}$ half-band bound), **complete Sendov for every $N \le 64$** ($n = 3, 4, 5, 6$), **the sharp-apex bound for all $n$** ($3 \cdot 2^{n-3} + 1$), and **unconditional site-weight caps through six sites**. It isolates the sole remaining open band ($5 \cdot 2^{n-3} < N \le \mathrm{uniformStrideCap}(n) < \frac{2^{n+1}}{3}$, $n \ge 7$; e.g., $81 \le N \le 84$ at $n = 7$) via combinatorial, planar-window, and site-weight conditional bridges (`Erdos504.sendov_of_tb_bound`, `Erdos504.sendov_all_n_of_rotatedHalving`, `Erdos504.PlanarWindow.sendov_of_no_base`, `Erdos504.SiteWeight.sendov_all_n_of_no_min_counterexample`). **It does not claim the full Sendov theorem for all $n \ge 7$.**
 
 ---
 
@@ -39,23 +39,23 @@ Every declaration below compiles in pure-kernel Lean 4.33.1 with strictly `[prop
 | Declaration | Statement |
 |---|---|
 | `Erdos504.sendov_of_tb_bound` | Exact reduction from the upstream `FormalConjectures` Sendov target (`erdos_504.variants.sendov`, reserved for an unconditional proof) to `TBConfig K (2*n - 1) → K ≤ 5 * 2^(n-3)` |
-| `Erdos504.sendov_all_n_of_rotatedHalving` | Master conditional all-$n$ bridge from rotated `C2` halving to full Sendov |
-| `Erdos504.Crossing.tbConfig_three_mul_card_lt_two_pow` | All-$n$ uniform stride bound: `TBConfig K (2*n - 1) → 3 * K < 2^(n+1)` |
+| `Erdos504.sendov_all_n_of_rotatedHalving` | Master conditional bridge (all $n$) from rotated `C2` halving to full Sendov |
+| `Erdos504.Crossing.tbConfig_three_mul_card_lt_two_pow` | Uniform stride bound (all $n$): `TBConfig K (2*n - 1) → 3 * K < 2^(n+1)` |
 | `Erdos504.Crossing.tbConfig_card_le_twenty` | Pure-kernel $n = 5$ bound: `TBConfig K 9 → K ≤ 20` |
 | `Erdos504.Crossing.tbConfig_card_le_forty` | Pure-kernel $n = 6$ bound: `TBConfig K 11 → K ≤ 40` |
-| `Erdos504.Crossing.tbConfig_bWindow_compress` | All-odd-$M$ cyclic rotation and `C1` gap-2 $B_s$ compression ($M \ge 7$) |
-| `Erdos504.Crossing.tbConfig_of_potentials` | All-odd-$M$ exact `C2` polarity-relabeling compression via `CompressionPotentials` |
+| `Erdos504.Crossing.tbConfig_bWindow_compress` | Cyclic rotation and `C1` gap-2 $B_s$ compression for all odd $M \ge 7$ |
+| `Erdos504.Crossing.tbConfig_of_potentials` | Exact `C2` polarity-relabeling compression via `CompressionPotentials` for all odd $M$ |
 | `Erdos504.Crossing.exists_critical_winding_one` | For $k \ge 1$, $\alpha > 0$, $2\pi \le (2k + 2)\alpha$, `StrictAngleBound α S`, and $\lvert S \rvert > 2^k$, there is a closed saturated winding-one walk of weight $2k + 1$ |
 | `Erdos504.Crossing.exists_separated_critical_winding_one` | Under the same hypotheses ($k \ge 1$, $\alpha > 0$, $2\pi \le (2k + 2)\alpha$, `StrictAngleBound α S`, $\lvert S \rvert > 2^k$), the closed walk's piecewise-sine trace satisfies $Y(t) \ne -Y(t + \pi)$ for all $t \in [\mathrm{crossAng}(v),\, \mathrm{crossAng}(v) + \pi]$ |
 | `Erdos504.Crossing.TBConfig.card_le_three_mul_two_pow` | Odd-circumference bound: `TBConfig N (2*n - 1) → N ≤ 3 * 2^(n-2)` (all $n \ge 2$) |
 | `Erdos504.Crossing.TBConfig.card_le_two_pow_add_transversal` | Three-label triangle-transversal bound: $N \le 2^{n-1} + \lvert T \rvert$ (all $n \ge 3$) |
 | `Erdos504.Crossing.TBConfig.card_le_two_pow_add_forced` | Forced-flip bound: $N \le 2^{n-1} + \lvert T_0^+ \rvert + \lvert T_0^- \rvert$ with $\lvert T_0^\pm \rvert \le 2^{n-3}$ |
 | `Erdos504.Crossing.TBConfig.card_le_sendov_of_one_sided_forced` | Forced Case 1 theorem: $T_0^+ = \emptyset \lor T_0^- = \emptyset \implies N \le 5 \cdot 2^{n-3}$ |
-| `Erdos504.card_le_three_mul_add_one_of_sharp_apex` | All-$n$ sharp-apex planar bound ($n \ge 3$): a valid set with a strictly $\pi/n$-sharp apex has $\lvert Q \rvert \le 3 \cdot 2^{n-3} + 1$ |
+| `Erdos504.card_le_three_mul_add_one_of_sharp_apex` | Sharp-apex planar bound (all $n \ge 3$): a valid set with a strictly $\pi/n$-sharp apex has $\lvert Q \rvert \le 3 \cdot 2^{n-3} + 1$ |
 | `Erdos504.SiteWeight.siteWeight_card_five`, `siteWeight_card_six_ge6`, `card_high_le_four_ge6` | Unconditional site-weight caps ($\le 5 \cdot 2^{n-3}$) for $\lvert Q \rvert \le 6$ ($n \ge 6$) and at most 4 high sites |
-| `Erdos504.SiteWeight.sendov_all_n_of_no_min_counterexample` | Conditional all-$n$ Sendov bridge from excluding minimum site-weight counterexamples at $n \ge 7$ |
-| `Erdos504.PlanarWindow.sendov_of_no_base`, `sendov_of_wt3` | Conditional all-$n$ Sendov bridges at the longest hull-edge $+\varepsilon$ cell |
-| `Erdos504.PlanarWindow.sendov_all_n_of_LH1_ge7`, `sendov_all_n_of_P_ge7`, `sendov_all_n_of_T3`, `sendov_all_n_of_A19` | Conditional all-$n$ Sendov bridges from planar window `LH1`, north-wedge `(P)`, butterfly cut `T3`, and anchor chart `A19` |
+| `Erdos504.SiteWeight.sendov_all_n_of_no_min_counterexample` | Conditional Sendov bridge (all $n$) from excluding minimum site-weight counterexamples at $n \ge 7$ |
+| `Erdos504.PlanarWindow.sendov_of_no_base`, `sendov_of_wt3` | Conditional Sendov bridges (all $n$) at the longest hull-edge $+\varepsilon$ cell |
+| `Erdos504.PlanarWindow.sendov_all_n_of_LH1_ge7`, `sendov_all_n_of_P_ge7`, `sendov_all_n_of_T3`, `sendov_all_n_of_A19` | Conditional Sendov bridges (all $n$) from planar window `LH1`, north-wedge `(P)`, butterfly cut `T3`, and anchor chart `A19` |
 | `Erdos504.sendov_conditional_of_arc_cover_ge7`, `sendov_conditional_of_ma221_ge7` | Conditional $n \ge 7$ Sendov adapters from multi-arc / $(2,2,1)$ covers |
 
 ---
@@ -76,9 +76,9 @@ Every declaration below compiles in pure-kernel Lean 4.33.1 with strictly `[prop
 - [`Erdos504/CrossingPotential.lean`](Erdos504/CrossingPotential.lean): Directed crossing graph, Bellman–Ford antipodal potential, `TBConfig` extraction, `first_band_lower`, `second_band_to_tb`, and `exists_separated_critical_winding_one`.
 - [`Erdos504/TransversalReduction.lean`](Erdos504/TransversalReduction.lean): Three-label triangle-transversal bound, forced-flip classes $T_0^\pm$, and Forced Case 1 for all $n \ge 3$.
 - [`Erdos504/BooleanProjection.lean`](Erdos504/BooleanProjection.lean): Anti-periodic Boolean projection proving `TBConfig K 5 → K ≤ 5` and `TBConfig K 7 → K ≤ 10`.
-- [`Erdos504/UniformStrideBound.lean`](Erdos504/UniformStrideBound.lean): All-$n$ uniform stride bound $3N < 2^{n+1}$ and Band 2 corollaries for $N = 22..24$ and $N = 42..48$.
-- [`Erdos504/RotationAndCompression.lean`](Erdos504/RotationAndCompression.lean): All-$n$ cyclic `TBConfig` rotation equivariance and `C1` gap-2 $B_s$ compression.
-- [`Erdos504/ChartCompression.lean`](Erdos504/ChartCompression.lean): All-odd-$M$ exact `C2` polarity-relabeling equivalence and `sendov_all_n_of_rotatedHalving`.
+- [`Erdos504/UniformStrideBound.lean`](Erdos504/UniformStrideBound.lean): Uniform stride bound $3N < 2^{n+1}$ (all $n$) and Band 2 corollaries for $N = 22..24$ and $N = 42..48$.
+- [`Erdos504/RotationAndCompression.lean`](Erdos504/RotationAndCompression.lean): Cyclic `TBConfig` rotation equivariance and `C1` gap-2 $B_s$ compression (all $n$).
+- [`Erdos504/ChartCompression.lean`](Erdos504/ChartCompression.lean): Exact `C2` polarity-relabeling equivalence (all odd $M$) and `sendov_all_n_of_rotatedHalving`.
 - [`Erdos504/TBFlipBound.lean`](Erdos504/TBFlipBound.lean): One-step flip bounds and empty-flip closure for `TBConfig N (2*n - 1)`.
 - [`Erdos504/SendovN5.lean`](Erdos504/SendovN5.lean): Complete pure-kernel proof of `Erdos504.sendov_n5` ($16 < N \le 32$).
 - [`Erdos504/SendovN6Data.lean`](Erdos504/SendovN6Data.lean) and [`Erdos504/SendovN6.lean`](Erdos504/SendovN6.lean): Complete pure-kernel proof of `Erdos504.sendov_n6` ($32 < N \le 64$).
@@ -88,7 +88,7 @@ Every declaration below compiles in pure-kernel Lean 4.33.1 with strictly `[prop
 - [`Erdos504/PlanarWindow.lean`](Erdos504/PlanarWindow.lean): Open-window bound and `sendov_of_anydir`.
 - [`Erdos504/PlanarAdapters.lean`](Erdos504/PlanarAdapters.lean): Conditional bridges from `LH1` / `LH2R` / `LH3R` and planar 2-coloring to Sendov.
 - [`Erdos504/PlanarCore.lean`](Erdos504/PlanarCore.lean): Window $k$-core, quadrant Kraft bounds (`Q10`, `Q01`), turn splits, and `sendov_of_RL`.
-- [`Erdos504/PlanarStar.lean`](Erdos504/PlanarStar.lean): Far cubes, butterfly bridge, `STAR` / `H3U` Mirsky bounds, and all-$n$ Sendov wrappers.
+- [`Erdos504/PlanarStar.lean`](Erdos504/PlanarStar.lean): Far cubes, butterfly bridge, `STAR` / `H3U` Mirsky bounds, and Sendov wrappers for all $n$.
 - [`Erdos504/PlanarTheoremX.lean`](Erdos504/PlanarTheoremX.lean): North-wedge peak bound (Theorem X / X+) and conditional bridge `sendov_all_n_of_P_ge7`.
 - [`Erdos504/PlanarPivotDepth.lean`](Erdos504/PlanarPivotDepth.lean): Saturated real pivot counting closure and depth-2 bridges.
 - [`Erdos504/PlanarRankAndValley.lean`](Erdos504/PlanarRankAndValley.lean): Universal rank identity, bad-bound bridge, and full-grid planar charge identity.

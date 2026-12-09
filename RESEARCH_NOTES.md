@@ -36,7 +36,7 @@ The items in this section summarize separate external research calculations and 
 
 1. **Linear `C2`-obstruction witness bound ($3M + 3$ vertices):** In fixed chart `0` at any odd width $M \ge 5$, every failing `C2` subset contains an induced failing subset of at most $3M + 3$ vertices. Every equal-tag run $(u,v) \to \dots \to (u',v')$ collapses via threshold order $<_d$ to at most two arrows through $(u,v')$. Consequently, unrestricted fixed-chart splitting is equivalent to 2-coloring a hypergraph whose hyperedges have size at most $3M + 3$.
 2. **Compactness for 2-bit XOR splitting (`H3`):** If `H3` ($\exists (s,t)$ such that $b_v(s) \oplus b_v(t)$ splits $V$ into two `C2`-valid halves in chart `0`) fails at width $M$, it fails on an induced subconfiguration of size at most $9(M+1)\binom{M}{2}$.
-3. **All-$K$ LRAT proof for `H3` at $M = 7$:** Every `TBConfig K 7` admits a circular distance-2 XOR split in chart `0` (CaDiCaL UNSAT, 35,021 LRAT proof steps replayed). Across 760 rotated controls and 17,277 frontier matrices ($M = 7..21$, up to $N = 160$), `H3` passed 100% (`18,037/18,037`).
+3. **LRAT proof for `H3` at $M = 7$ (all $K$):** Every `TBConfig K 7` admits a circular distance-2 XOR split in chart `0` (CaDiCaL UNSAT, 35,021 LRAT proof steps replayed). Across 760 rotated controls and 17,277 frontier matrices ($M = 7..21$, up to $N = 160$), `H3` passed 100% (`18,037/18,037`).
 4. **Discrete `Lemma Omega` density range:** For every $n \ge 5$, canonical discrete `Lemma Omega` ($\exists t,\ \max(\lvert \mathrm{Flat}0_t \rvert, \lvert \mathrm{Flat}1_t \rvert) \ge N - 3 \cdot 2^{n-3}$) holds unconditionally whenever $1024N < 4875 \cdot 2^{n-3}$ (asymptotically $N \le (4.8 - \varepsilon) \cdot 2^{n-3}$).
 
 ---
@@ -47,7 +47,7 @@ Independent exact witnesses refute every strategy below:
 
 - **Sean Hiseman's Partition Half Lemma ($\exists c,\ \chi(H_c) \le 2$) and Conjecture `(b)`:** Refuted at $K = 11, N = 19$ and $K = 21, N = 105$. Every class contains a 5-vertex complete $K_5^{(3)}$ flat-triple core.
 - **Gate `G3` (fixed-cut and mixed-cut adjacent-pair seam repair):** Refuted at $M = 9, N = 16$.
-- **Tag-only `H3` relabeling ($y(e) = F_c(a(e))$):** Refuted at $M = 9, N = 16$ (`0/36` XOR pairs admit tag-only maps on both sides, while `9/36` pass full edge-level `C2`).
+- **Tag-only `H3` relabeling** ($y(e) = F_c(a(e))$): Refuted at $M = 9, N = 16$ (`0/36` XOR pairs admit tag-only maps on both sides, while `9/36` pass full edge-level `C2`).
 - **Two-cut incompatibility:** For every odd $M \ge 7$ and every distinct pair $\{s, t\}$, there exists a `TBConfig` where both cuts $s$ and $t$ fail `C2`.
 - **Single-loop obstruction `C3`:** Refuted at $M = 9, N = 6$.
 - **Heavy-Walk Closure Conjecture converse:** Refuted on the $M = 11, N = 19$ witness at cut $s = 7$ (zero strict heavy walks, yet all 11 rotated charts fail `C2`).
