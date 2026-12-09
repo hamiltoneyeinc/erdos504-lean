@@ -47,7 +47,7 @@ Independent exact witnesses refute every strategy below:
 
 - **Sean Hiseman's Partition Half Lemma ($\exists c,\ \chi(H_c) \le 2$) and Conjecture `(b)`:** Refuted at $K = 11, N = 19$ and $K = 21, N = 105$. Every class contains a 5-vertex complete $K_5^{(3)}$ flat-triple core.
 - **Gate `G3` (fixed-cut and mixed-cut adjacent-pair seam repair):** Refuted at $M = 9, N = 16$.
-- **Tag-only `H3` relabeling** ($y(e) = F_c(a(e))$): Refuted at $M = 9, N = 16$ (`0/36` XOR pairs admit tag-only maps on both sides, while `9/36` pass full edge-level `C2`).
+- **Tag-only `H3` relabeling** ($`y(e) = F_c(a(e))`$): Refuted at $M = 9, N = 16$ (`0/36` XOR pairs admit tag-only maps on both sides, while `9/36` pass full edge-level `C2`).
 - **Two-cut incompatibility:** For every odd $M \ge 7$ and every distinct pair $\{s, t\}$, there exists a `TBConfig` where both cuts $s$ and $t$ fail `C2`.
 - **Single-loop obstruction `C3`:** Refuted at $M = 9, N = 6$.
 - **Heavy-Walk Closure Conjecture converse:** Refuted on the $M = 11, N = 19$ witness at cut $s = 7$ (zero strict heavy walks, yet all 11 rotated charts fail `C2`).
