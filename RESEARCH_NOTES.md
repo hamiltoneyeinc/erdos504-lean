@@ -1,58 +1,65 @@
 # Research Notes: The Remaining Open Band of Erdős Problem #504
 
-This document records the exact mathematical frontier for the sole remaining open band of Erdős Problem #504 (`FormalConjectures/ErdosProblems/504.lean`, `TheJustinSunPrize/awards#5656`):
+This document records the verified frontier for the sole remaining open band of Erdős Problem #504 (`FormalConjectures/ErdosProblems/504.lean`, `TheJustinSunPrize/awards#5656`):
 
-$$2^{n-1} + 2^{n-3} < N \le 3 \cdot 2^{n-2} \qquad (n \ge 5).$$
+$$5 \cdot 2^{n-3} < N \le \mathrm{uniformStrideCap}(n) < \frac{2^{n+1}}{3} \qquad (n \ge 7;\ \text{e.g., } 81 \le N \le 84 \text{ at } n = 7),$$
 
-By `Erdos504.sendov_of_tb_bound`, a universal `TBConfig` bound
+strictly tightening the earlier coarse upper bound $3 \cdot 2^{n-2}$ (`sendov_band_two_of_uniform_stride` in `UniformStrideBound.lean` already settles $85 \le N \le 128$ at $n = 7$ and $2^{n+1} \le 3N \le 3 \cdot 2^n$ for all $n \ge 3$).
 
-$$\forall n \ge 3,\ \forall K,\quad \mathrm{TBConfig}\; K\; (2n - 1) \implies K \le 5 \cdot 2^{n-3}$$
+By `Erdos504.sendov_of_tb_bound`, proving
 
-closes the entire Sendov classification for all $N$ (and a direct planar bound $\lvert S \rvert \le 5 \cdot 2^{n-3}$ under the strict angle hypothesis $\angle xzy < (1 - 1/n)\pi$ closes the same band directly via `minimaxAngle_eq_of_bounds`, without factoring through arbitrary `TBConfig`s).
+$$\forall n \ge 7,\ \forall K,\quad \mathrm{TBConfig}\; K\; (2n - 1) \implies K \le 5 \cdot 2^{n-3}$$
 
----
-
-## 1. Machine-Checked vs. Exploratory Status
-
-### Machine-Checked in This Commit (Lean 4.33.1, Standard Axioms Only)
-- **$n = 3$ ($M = 5$):** `TBConfig K 5 → K ≤ 5` (`BooleanProjection.lean`), closing `sendov_n3` ($5 \le N \le 8$).
-- **$n = 4$ ($M = 7$):** `TBConfig K 7 → K ≤ 10` (`BooleanProjection.lean`), closing `sendov_n4` ($9 \le N \le 16$).
-- **All $n \ge 3$, Band 1:** `sendov_band_one` via `Crossing.first_band_lower` ($2^{n-1} < N \le 5 \cdot 2^{n-3}$).
-- **All $n \ge 3$, Band 2 upper half:** `sendov_band_two_upper_half` via `TBConfig.card_le_three_mul_two_pow` ($3 \cdot 2^{n-2} < N \le 2^n$).
-- **All $n \ge 3$, planar critical-walk separation:** `Crossing.exists_critical_winding_one` and `Crossing.exists_separated_critical_winding_one` (for $k \ge 1$, $\lvert S \rvert > 2^k$, and `StrictAngleBound α S` with $2\pi \le (2k + 2)\alpha$).
-- **All $n \ge 3$, fixed-window transversal and Forced Case 1:** `TransversalReduction.lean` proves, for the initial 3-label window $W_0 = \{0, 1, 2\}$ in the given vertex order:
-  - `TBConfig.card_le_two_pow_add_transversal`: $N \le 2^{n-1} + \lvert T \rvert$ for any transversal $T$ of $\{0,1,2\}$-chains;
-  - `TBConfig.forcedPos_card_le`, `TBConfig.forcedNeg_card_le`: $`\lvert T_0^+ \rvert \le 2^{n-3}`$ and $`\lvert T_0^- \rvert \le 2^{n-3}`$;
-  - `TBConfig.card_le_two_pow_add_forced`: $`N \le 2^{n-1} + \lvert T_0^+ \rvert + \lvert T_0^- \rvert`$;
-  - `TBConfig.card_le_sendov_of_one_sided_forced`: $`T_0^+ = \emptyset \lor T_0^- = \emptyset \implies N \le 2^{n-1} + 2^{n-3}`$.
-
-### External Exploratory Notes (Not Machine-Checked by This Commit)
-During off-repo computational exploration with external SAT/CP-SAT solvers (not bundled in this Lean commit and not relied upon by any theorem here):
-- Exact `TBConfig K (2n - 1)` maxima observed across flip-count layers $V_f$ were $K \le 20$ at $n = 5$ ($M = 9$), $K \le 40$ at $n = 6$ ($M = 11$), and $K \le 80$ at $n = 7$ ($M = 13$), matching $`\lvert V_f \rvert \le 2\binom{n-1}{f} + \binom{n-2}{f-1}`$ across all 11 tested $(n, f)$ pairs (whereas Boolean projection without `(TB)` exceeded $5 \cdot 2^{n-3}$ starting at $M = 9$ with $21 > 20$).
-- An external $M = 11, N = 33$ abstract `TBConfig` was found that has both forced turn signs nonempty at all 11 rotated cuts even at its all-rotations $+1$ fixed point, indicating that neither "Forced Case 2 $\implies N \le 2^{n-1}$" nor "fixed point above $2^{n-1} \implies$ Forced Case 1" holds for arbitrary abstract `TBConfig`s.
+closes the entire Sendov classification for all $N$. A direct planar bound $\lvert S \rvert \le 5 \cdot 2^{n-3}$ under $\angle xzy < (1 - 1/n)\pi$ also closes the same band via `minimaxAngle_eq_of_bounds`.
 
 ---
 
-## 2. Structural Reductions Beyond This Commit (Hand-Proved Research Frontier)
+## 1. Machine-Checked Results (Lean 4.33.1, Standard Axioms Only)
 
-The following reductions are not yet formalized in Lean and describe the sharpest open avenues:
+This repository proves every item below across 40 declaration-bearing modules with strictly `[propext, Classical.choice, Quot.sound]` and zero escape hatches:
 
-1. **Cyclic Rotation Extension of `TransversalReduction`:**
-   For any `C : TBConfig N M`, shifting antipodal directed labels $R(u,v) \in \mathbb{Z}/2M\mathbb{Z}$ by $-c$ and reordering vertices by the threshold linear order $\prec_c$ produces a rotated configuration `C_c : TBConfig N M`. Applying `TransversalReduction` to `C_c` yields the corresponding inequality $`N \le 2^{n-1} + \tau(W_c) \le 2^{n-1} + \lvert T_c^+ \rvert + \lvert T_c^- \rvert`$ at each cyclic 3-label window $W_c$ (note that the vertex order changes with $c$; keeping the original order without re-sorting is invalid).
-2. **Locked-Triangle Transversal Refinement:**
-   At a fixed rotation $c$, raising all even edges below $M - 1$ that cannot reach label $M - 1$ along tight weight-0/weight-2 arrows by $+1$ yields a valid relabeling whose remaining $\{0,1,2\}$-chains are precisely the locked window triangles $\mathcal{L}_c$, giving $`N \le 2^{n-1} + \tau(\mathcal{L}_c)`$ with $`\tau(\mathcal{L}_c) \le \min\{\tau(W_c), \nu(G_{\mathrm{low}}(c))\}`$.
-3. **Balanced-Cycle All-Rotations Fixed Point:**
-   Under lifted integer edge variables for palette size $M$, iterating all-rotations non-locked $+1$ pushes converges to the unique fixed point $`x^\infty_e = x_e + \operatorname{dist}_s(e, H)`$ iff the set $H$ of balanced-cycle edges (`2r = Mk`) is nonempty. For a planar point set $S \subset \mathbb{C}$ satisfying both $\lvert S \rvert > 2^{n-1}$ and the strict angle hypothesis $\forall x,z,y \in S\text{ distinct},\ \angle xzy < (1 - 1/n)\pi$, `Crossing.exists_separated_critical_winding_one` guarantees a saturated winding-one walk of weight $2n - 1$, yielding $H \ne \emptyset$.
-4. **Exact Seam-Repair Criterion:**
-   For odd $M = 2n - 1$, deleting $\{c, c+1\}$ from any $\{c, c+1\}$-independent subset $U$ admits a role-preserving valid relabeling into `TBConfig |U| (M - 2)` via $`y = x + \mathbf{1}_{\mathrm{Up}} - \mathbf{1}_{\mathrm{Down}}`$ iff $U$ contains no locked extreme triangle (no same-side locked-low / locked-high pair).
+- **Complete Sendov for $N \le 64$:** `sendov_n3` ($N \le 8$), `sendov_n4` ($N \le 16$), `sendov_n5` ($N \le 32$, `SendovN5.lean`), and `sendov_n6` ($N \le 64$, `SendovN6.lean`).
+- **All $n \ge 3$, Band 1:** `sendov_band_one` ($2^{n-1} < N \le 5 \cdot 2^{n-3}$).
+- **All $n \ge 3$, Band 2 upper range:** `sendov_band_two_upper_half` ($3 \cdot 2^{n-2} < N \le 2^n$), `tbConfig_three_mul_card_lt_two_pow` ($3N < 2^{n+1}$), and `sendov_band_two_of_uniform_stride` / `sendov_band_two_of_two_pow_div_three` ($\mathrm{uniformStrideCap}(n) < N \le 2^n$, `UniformStrideBound.lean`).
+- **All $n \ge 3$, cyclic rotation and `C1` compression:** `TBConfig.rotate`, `bWord_rotate`, and `tbConfig_bWindow_compress` ($B_s$ gap-2 compression for all odd $M \ge 7$, `RotationAndCompression.lean`).
+- **All odd $M \ge 5$, exact `C2` polarity relabeling and halving bridge:** `tbConfig_of_potentials` (`CompressionPotentials` iff) and `sendov_all_n_of_rotatedHalving` (`ChartCompression.lean`).
+- **All $n \ge 3$, planar critical-walk separation and Forced Case 1:** `exists_separated_critical_winding_one` (`CrossingPotential.lean`), `card_le_sendov_of_one_sided_forced` (`TransversalReduction.lean`), and one-step flip bounds (`TBFlipBound.lean`).
+- **All $n \ge 3$, sharp-apex planar bound:** `card_le_three_mul_add_one_of_sharp_apex` ($\lvert Q \rvert \le 3 \cdot 2^{n-3} + 1$, `OneSharpBound.lean`).
+- **Site-weight cluster caps ($n \ge 6$) and minimum-counterexample reduction:** unconditional five- and six-site caps (`siteWeight_card_five`, `siteWeight_card_six_ge6`, `card_high_le_four_ge6`), two-sharp cap (`two_sharp_cap`), and `sendov_all_n_of_no_min_counterexample` (`SiteWeight*.lean`).
+- **Planar-window and arc-cover conditional bridges ($n \ge 7$):** `sendov_of_no_base`, `sendov_of_wt3` (`NoBaseBridges.lean`), `sendov_all_n_of_LH1_ge7` (`PlanarStar.lean`), `sendov_all_n_of_P_ge7` (`PlanarTheoremX.lean`), `sendov_all_n_of_T3`, `sendov_all_n_of_A19` (`Track3Scope.lean`), and multi-arc / $(2,2,1)$ cover adapters (`PlanarKraft.lean`, `PlanarArcCover.lean`, `Sendov504.lean`).
 
 ---
 
-## 3. Undefeated Open Targets
+## 2. Unformalized Off-Repo Research Notes (External Python / SAT / LRAT, Not Bundled Here)
 
-1. **Combinatorial route (plugs directly into `Erdos504.sendov_of_tb_bound`):**
-   - Prove that every `TBConfig N (2n - 1)` admits an allowable relabeling and rotated cut $c$ with $`\tau(\mathcal{L}_c) \le 2^{n-3}`$, **or**
-   - Prove that every `TBConfig N (2n - 1)` admits a rotated cut $c$ where both canonical halves $`H_1(c), H_0(c)`$ avoid a locked extreme triangle (yielding $F(2n - 1) \le 2 F(2n - 3)$ by induction from $n = 3$).
-2. **Direct planar geometry route (closes Band 2 directly via `minimaxAngle_eq_of_bounds`, bypassing `TBConfig`):**
-   - Leverage `Crossing.exists_separated_critical_winding_one` directly in $\mathbb{C}$ to bound $\lvert S \rvert \le 5 \cdot 2^{n-3}$ under $\angle xzy < (1 - 1/n)\pi$, **or**
-   - Prove the strict-band weighted inequality $`F(Q) = \sum_{q \in Q} 2^{\max(0, \lceil \theta_j/\lambda \rceil - 2)} \le 5 \cdot 2^{n-3}`$ for planar point sets $Q \subset \mathbb{C}$.
+The items in this section summarize separate external research calculations and proofs recorded outside this repository. They are **not** formalized in Lean and their SAT/LRAT proof files are **not** bundled in this repository; they are included solely as mathematical context for the open $n \ge 7$ frontier:
+
+1. **Linear `C2`-obstruction witness bound ($3M + 3$ vertices):** In fixed chart `0` at any odd width $M \ge 5$, every failing `C2` subset contains an induced failing subset of at most $3M + 3$ vertices. Every equal-tag run $(u,v) \to \dots \to (u',v')$ collapses via threshold order $<_d$ to at most two arrows through $(u,v')$. Consequently, unrestricted fixed-chart splitting is equivalent to 2-coloring a hypergraph whose hyperedges have size at most $3M + 3$.
+2. **Compactness for 2-bit XOR splitting (`H3`):** If `H3` ($\exists (s,t)$ such that $b_v(s) \oplus b_v(t)$ splits $V$ into two `C2`-valid halves in chart `0`) fails at width $M$, it fails on an induced subconfiguration of size at most $9(M+1)\binom{M}{2}$.
+3. **All-$K$ LRAT proof for `H3` at $M = 7$:** Every `TBConfig K 7` admits a circular distance-2 XOR split in chart `0` (CaDiCaL UNSAT, 35,021 LRAT proof steps replayed). Across 760 rotated controls and 17,277 frontier matrices ($M = 7..21$, up to $N = 160$), `H3` passed 100% (`18,037/18,037`).
+4. **Discrete `Lemma Omega` density range:** For every $n \ge 5$, canonical discrete `Lemma Omega` ($\exists t,\ \max(\lvert \mathrm{Flat}0_t \rvert, \lvert \mathrm{Flat}1_t \rvert) \ge N - 3 \cdot 2^{n-3}$) holds unconditionally whenever $1024N < 4875 \cdot 2^{n-3}$ (asymptotically $N \le (4.8 - \varepsilon) \cdot 2^{n-3}$).
+
+---
+
+## 3. Verified Refutations and Dead Ends (Do Not Retry)
+
+Independent exact witnesses refute every strategy below:
+
+- **Sean Hiseman's Partition Half Lemma ($\exists c,\ \chi(H_c) \le 2$) and Conjecture `(b)`:** Refuted at $K = 11, N = 19$ and $K = 21, N = 105$. Every class contains a 5-vertex complete $K_5^{(3)}$ flat-triple core.
+- **Gate `G3` (fixed-cut and mixed-cut adjacent-pair seam repair):** Refuted at $M = 9, N = 16$.
+- **Tag-only `H3` relabeling ($y(e) = F_c(a(e))$):** Refuted at $M = 9, N = 16$ (`0/36` XOR pairs admit tag-only maps on both sides, while `9/36` pass full edge-level `C2`).
+- **Two-cut incompatibility:** For every odd $M \ge 7$ and every distinct pair $\{s, t\}$, there exists a `TBConfig` where both cuts $s$ and $t$ fail `C2`.
+- **Single-loop obstruction `C3`:** Refuted at $M = 9, N = 6$.
+- **Heavy-Walk Closure Conjecture converse:** Refuted on the $M = 11, N = 19$ witness at cut $s = 7$ (zero strict heavy walks, yet all 11 rotated charts fail `C2`).
+- **Simple deterministic chart-0 coloring rules:** `0/231` fixed formulas and peeling rules hit 100% across the 17,277 frontier matrices.
+- **Strong real-direction flip cut ($\lvert \mathrm{Flip}_\theta \rvert \le 2^{n-3}$):** Refuted on generic perturbed planar Sendov configurations at $n = 4, 5, 6$ ($\min_\theta \lvert \mathrm{Flip}_\theta \rvert = 3, 5, 9 > 2, 4, 8$).
+- **Uniform averaging and 1-flip cut selection for `Lemma Omega`:** At $n = 8, N = 160$, the 15 cuts have larger flat class $64$ on 11 cuts and $56$ on 4 cuts (mean $928/15 < 64$). All 15 rotations share the same multiset of 1-flip words while the 4 bad cuts rotate through every position.
+- **Bad-set monotonicity, common-bit or greedy Pascal pivots ($M = 45, N = 130$), and pure word-measure LPs without `(TB)`.**
+
+---
+
+## 4. Open Frontier Directions ($n \ge 7$)
+
+1. **Unrestricted single-chart hypergraph 2-coloring and `H3` (primary combinatorial lead):** Prove that the $(\le 3M + 3)$-uniform chart-0 `C2`-obstruction hypergraph is 2-colorable for every `TBConfig` (or prove `H3` on configurations of size at most $9(M+1)\binom{M}{2}$). Either proof implies $F(M) \le 2 F(M - 2)$ and closes all $n \ge 7$ via `ChartCompression.lean`.
+2. **Non-averaging cut selection for `Lemma Omega`:** Bridge the 4% gap between $4.8 \cdot 2^{n-3}$ and $5 \cdot 2^{n-3} + 1$ by choosing a cut using higher-flip or global structure (not cut averaging and not 1-flip counts).
+3. **Direct planar geometry and site-weight exclusion in $\mathbb{C}$:** Exclude minimum site-weight counterexamples at $n \ge 7$ (`SiteWeightInsMinScope.lean`), prove the hull-edge pivot / `WT3` bound (`NoBaseBridges.lean`), or bound $\lvert S \rvert \le 5 \cdot 2^{n-3}$ directly from `exists_separated_critical_winding_one`.

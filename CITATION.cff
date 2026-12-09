@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this partial Lean 4 formalization or open-frontier reductions, please cite it using the metadata below."
 type: software
 title: "erdos504-lean: Partial Pure-Kernel Lean 4 Formalization toward Erdős Problem #504"
-version: 0.1.0
-date-released: 2026-12-02
+version: 0.2.0
+date-released: 2026-12-09
 doi: 10.5281/zenodo.24760130
 identifiers:
   - type: doi
