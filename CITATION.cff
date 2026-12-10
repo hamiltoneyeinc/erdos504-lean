@@ -16,6 +16,7 @@ authors:
   - family-names: Hamilton
     given-names: Christopher
     email: christopherhamiltonresearch@gmail.com
+    orcid: "https://orcid.org/0009-0007-5367-8615"
     affiliation: Independent Researcher
 repository-code: https://github.com/hamiltoneyeinc/erdos504-lean
 url: https://hamiltoneyeinc.github.io/
